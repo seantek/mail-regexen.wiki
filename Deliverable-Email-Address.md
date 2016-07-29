@@ -1,6 +1,22 @@
 I used RegexBuddy 4 (in PCRE2 mode) to help create the regular expressions in mail-regexen-01.
 
-
+```python
+(?(DEFINE)
+ (?#local)
+ (?<atext>[0-9A-Za-z!#-'*+\-/=?^_`{-~])
+ (?<dot_string>(?&atext)+(?:\.(?&atext)+)*)
+ (?<qtext>[ !#-\[\]-~])
+ (?<quoted_pair>\\[ -~])
+ (?<qcontent>(?&qtext)|(?&quoted_pair))
+ (?<quoted_string>"(?&qcontent)*")
+ (?<local_part>(?&dot_string)|(?&quoted_string))
+ (?#domain)
+ (?<oct>0*(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]?))
+ (?<IPv4>(?&oct)(?:\.(?&oct)){0,3})
+ (?<sub_domain>[0-9A-Za-z](?:[\-0-9A-Za-z]{0,61}[0-9A-Za-z])?)
+ (?<domain>(?!(?&IPv4)[^\-.0-9A-Za-z])(?&sub_domain)(?:\.(?&sub_domain))*(?![\-.0-9A-Za-z]))
+)(?&local_part)@(?&domain)(?<![\-.0-9A-Za-z]{254})
+```
 
 <font face="Calibri"><span style="font-size:11pt">hello.<br>
 <font color="#000000"><font color="#60f040"><font face="Consolas"><font size=2>(?(DEFINE)<font color="#000000"><font color="#000000"><br>
